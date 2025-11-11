@@ -1,7 +1,9 @@
 from django.db import models
 
 
+from django.contrib.auth.models import User
 class Student(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
     fname = models.CharField(max_length=45)
     lname = models.CharField(max_length=45)
     gender = models.CharField(max_length=10)
@@ -27,7 +29,7 @@ class Student(models.Model):
 
 
 class StudentCourses(models.Model):
-    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, default=None)
     course = models.ForeignKey("courses.Course", on_delete=models.CASCADE)
 
     class Meta:
